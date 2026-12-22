@@ -1,4 +1,5 @@
 node_modules/
 notas/
 historial.json
+memoria.json
 .env

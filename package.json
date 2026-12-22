@@ -11,8 +11,9 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
-    "@ai-sdk/deepseek": "^3.0.97",
-    "ai": "^7.1.4",
+    "@ai-sdk/deepseek": "^3.0.104",
+    "@ai-sdk/tui": "^1.0.208",
+    "ai": "^7.1.17",
     "zod": "^4.6.7"
   },
   "devDependencies": {
