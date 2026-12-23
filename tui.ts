@@ -5,7 +5,7 @@ import { deepSeek } from '@ai-sdk/deepseek'; // o tu proveedor, por ejemplo deep
 import { guardarNota } from './tools/notes.ts';
 import { recordar, buscarMemoria } from './tools/memory.ts';
 import { buscarEnCodigo, leerArchivo, listarArchivos } from './tools/code.ts';
-import { crearArchivo, crearCarpeta, editarArchivo } from './tools/write.ts';
+import { crearArchivo, crearCarpeta, editarArchivo, borrarArchivo } from './tools/write.ts';
 import { revisarTipos, consultarGit, hacerCommit } from './tools/commands.ts';
 
 const agente = new ToolLoopAgent({
@@ -30,6 +30,7 @@ const agente = new ToolLoopAgent({
     crearCarpeta,
     crearArchivo,
     editarArchivo,
+    borrarArchivo,
     revisarTipos,
     consultarGit,
     hacerCommit
@@ -39,6 +40,7 @@ const agente = new ToolLoopAgent({
     crearCarpeta: 'user-approval',
     crearArchivo: 'user-approval',
     editarArchivo: 'user-approval',
+    borrarArchivo: 'user-approval',
     hacerCommit: 'user-approval',
   },
 });

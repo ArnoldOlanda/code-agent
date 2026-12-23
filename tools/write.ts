@@ -1,10 +1,12 @@
-import { lstat, mkdir, readFile, realpath, stat, writeFile } from 'node:fs/promises';
+import { lstat, mkdir, readFile, realpath, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { tool } from 'ai';
 import { z } from 'zod';
 import { RAIZ, bloqueada } from './code.ts';
 
 const MAX = 100_000;
+
+const ruta = z.string().min(1).max(300).describe('Ruta relativa al proyecto');
 
 function comprobar(absoluta: string): void {
   const relativa = path.relative(RAIZ, absoluta);
@@ -38,7 +40,25 @@ function mensaje(e: unknown): string {
   return (e as Error).message;
 }
 
-const ruta = z.string().min(1).max(300).describe('Ruta relativa al proyecto');
+// Borra solo archivos: nunca carpetas ni enlaces (para no arrastrar contenido ajeno al proyecto)
+export const borrarArchivo = tool({
+  description: 'Borra un archivo del proyecto. No borra carpetas. La acción no se puede deshacer.',
+  inputSchema: z.object({ ruta }),
+  execute: async ({ ruta }) => {
+    try {
+      const destino = await resolverDestino(ruta);
+      const info = await lstat(destino).catch(() => null);
+      if (!info) return { error: 'La ruta no existe' };
+      if (info.isSymbolicLink()) return { error: 'No se puede borrar un enlace' };
+      if (info.isDirectory()) return { error: 'Es una carpeta; solo se pueden borrar archivos' };
+      if (!info.isFile()) return { error: 'No es un archivo' };
+      await rm(destino);
+      return { ok: true };
+    } catch (e) {
+      return { error: mensaje(e) };
+    }
+  },
+});
 
 export const crearCarpeta = tool({
   description: 'Crea una carpeta (y las intermedias) dentro del proyecto.',
