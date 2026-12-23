@@ -1,7 +1,6 @@
 import { ToolLoopAgent, tool } from 'ai';
 import { deepSeek } from '@ai-sdk/deepseek';
 import { z } from 'zod';
-import { climaActual } from './tools/wheater.ts';
 
 const agente = new ToolLoopAgent({
   model: deepSeek('deepseek-flash'),
@@ -15,12 +14,11 @@ const agente = new ToolLoopAgent({
       execute: async ({ zona }) =>
         new Date().toLocaleString('es-PE', { timeZone: zona }),
     }),
-    climaActual,
   },
 });
 
 const resultado = await agente.generate({
-  prompt: '¿Qué hora es en Madrid y qué clima hace en Arequipa?',
+  prompt: '¿Qué hora es en Madrid y en Lima?',
 });
 
 console.log(resultado.text);

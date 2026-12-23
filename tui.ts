@@ -1,7 +1,6 @@
 import { runAgentTUI } from '@ai-sdk/tui';
 import { ToolLoopAgent } from 'ai';
 import { deepSeek } from '@ai-sdk/deepseek'; // o tu proveedor, por ejemplo deepseek
-// import { climaActual } from './tools/wheater.ts';
 import { guardarNota } from './tools/notes.ts';
 import { recordar, buscarMemoria } from './tools/memory.ts';
 import { buscarEnCodigo, leerArchivo, listarArchivos } from './tools/code.ts';

@@ -55,7 +55,6 @@ tools/
   commands.ts       revisarTipos, consultarGit, hacerCommit
   notes.ts          guardarNota
   memory.ts         recordar, buscarMemoria
-  wheater.ts        climaActual (Open-Meteo)
 notas/              Notas de texto generadas por el agente (ignorada por git)
 ```
 
@@ -85,7 +84,6 @@ notas/              Notas de texto generadas por el agente (ignorada por git)
 - **`guardarNota`** (requiere aprobación) — añade una línea con marca de tiempo a `notas/<nombre>.txt`.
 - **`recordar`** — guarda un dato duradero sobre el usuario en `memoria.json`.
 - **`buscarMemoria`** — busca recuerdos por palabras clave (sin tildes ni mayúsculas, tolera plurales).
-- **`climaActual`** — clima actual de una ciudad usando geocodificación + pronóstico de Open-Meteo.
 
 ## Seguridad
 
@@ -113,7 +111,6 @@ Las herramientas están diseñadas con restricciones explícitas:
 
 ## Notas sobre el estado actual
 
-- `tools/wheater.ts` conserva ese nombre con errata; se importa como `./tools/wheater.ts`.
 - `vista.ts` y `utils/fecha.ts` no se usan actualmente en `tui.ts` ni en `chat.ts`.
-- `climaActual` está importado en `main.ts` y `chat.ts`, pero está comentado en `tui.ts`, por lo que la TUI no ofrece hoy la herramienta del clima.
 - `npm test` no ejecuta pruebas reales: el proyecto no tiene tests todavía, solo la comprobación de tipos con `revisarTipos` / `tsc --noEmit`.
+- Las notas antiguas de `notas/` sobre el clima son restos de la herramienta de prueba que se eliminó.
