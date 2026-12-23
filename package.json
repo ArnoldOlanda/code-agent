@@ -4,6 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "tui": "node --env-file=.env tui.ts",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],

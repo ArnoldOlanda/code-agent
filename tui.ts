@@ -6,6 +6,7 @@ import { guardarNota } from './tools/notes.ts';
 import { recordar, buscarMemoria } from './tools/memory.ts';
 import { buscarEnCodigo, leerArchivo, listarArchivos } from './tools/code.ts';
 import { crearArchivo, crearCarpeta, editarArchivo } from './tools/write.ts';
+import { revisarTipos, consultarGit, hacerCommit } from './tools/commands.ts';
 
 const agente = new ToolLoopAgent({
   model: deepSeek('deepseek-chat'),
@@ -28,13 +29,17 @@ const agente = new ToolLoopAgent({
     leerArchivo,
     crearCarpeta,
     crearArchivo,
-    editarArchivo 
+    editarArchivo,
+    revisarTipos,
+    consultarGit,
+    hacerCommit
   },
   toolApproval: { 
     guardarNota: 'user-approval',
     crearCarpeta: 'user-approval',
     crearArchivo: 'user-approval',
     editarArchivo: 'user-approval',
+    hacerCommit: 'user-approval',
   },
 });
 
