@@ -3,13 +3,13 @@ import path from 'node:path';
 import { tool } from 'ai';
 import { z } from 'zod';
 
-const RAIZ = await realpath(process.cwd());
+export const RAIZ = await realpath(process.cwd());
 const CARPETAS_OCULTAS = new Set(['node_modules', '.git']);
 // Secretos y datos personales: su contenido nunca debe llegar al modelo
 const PRIVADOS = /^(\.env.*|\.npmrc|(historial|memoria)(\..*)?\.json(\.tmp)?|.*\.(pem|key))$/i;
 const MAX_BYTES = 200_000;
 
-function bloqueada(relativa: string): boolean {
+export function bloqueada(relativa: string): boolean {
   const partes = relativa.split(path.sep);
   return partes.some((p) => CARPETAS_OCULTAS.has(p.toLowerCase()) || PRIVADOS.test(p));
 }
